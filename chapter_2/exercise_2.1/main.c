@@ -10,9 +10,14 @@
 #include <float.h>
 
 /* function prototypes (for computing limits [float, double, long double]) */
-float float_min(void);
-float float_max(void);
+float FLOAT_MIN(void);
+float FLOAT_MAX(void);
+// double double_min(void);
+// double double_max(void);
+// long double long_double_max(void);
+// long double long_double_max(void);
 
+/* main */
 int main(int argc, char *argv[])
 {
 	/* a fancy way of telling the compiler that you are not using 
@@ -21,7 +26,7 @@ int main(int argc, char *argv[])
 	(void)argc, (void)argv;	
 
 	/* from standard header library */
-	printf("-- Using standard header library to print limits of datatypes --\n");
+	printf("\n-- Using standard header library to print limits of datatypes --\n");
 	printf("\"signed char\" ranges from %d to %d\n", SCHAR_MIN, SCHAR_MAX);
 	printf("\"unsigned char\" ranges from 0 to %d\n", UCHAR_MAX);
 	printf("\"signed short\" ranges from %d to %d\n", SHRT_MIN, SHRT_MAX);
@@ -30,8 +35,7 @@ int main(int argc, char *argv[])
 	printf("\"unsigned int\" ranges from 0 to %u\n", UINT_MAX); /* %u is used to identify usigned integers */
 	printf("\"signed long\" ranges from %ld to %ld\n", LONG_MIN, LONG_MAX); /* %ld is used to identify signed long (integers) */
 	printf("\"unsigned long\" ranges from 0 to %lu\n", ULONG_MAX); /* %lu is used to dentify unsigned long (integers) */
-	printf("\"float\" ranges from %e to %e\n", FLT_MIN, FLT_MAX); /* %e is used to represent scientific notations. %f is a poor 
-									 choice for this appliction as it is not that precise */
+	printf("\"float\" ranges from %e to %e\n", FLT_MIN, FLT_MAX); /* %e is used to represent scientific notations. %f is a poor choice for this appliction as it is not that precise */
 	printf("\"double\" ranges from %le to %le\n", DBL_MIN, DBL_MAX);
 	printf("\"long double\" ranges from %Le to %Le\n", LDBL_MIN, LDBL_MAX); /* %Le is used to represent long double in scientific notation */
 
@@ -70,6 +74,37 @@ int main(int argc, char *argv[])
 	printf("\"unsigned int\" ranges from 0 to %u\n", UI_MAX);
 	printf("\"signed long\" ranges from %ld to %ld\n", SL_MIN, SL_MAX);
 	printf("\"unsigned long\" ranges from 0 to %lu\n", UL_MAX);
+	printf("\"float\" ranges from %e to %e\n", FLOAT_MIN(), FLOAT_MAX()); 
 
+	printf("\n");
 	return 0;
 }
+
+/* FLOAT_MIN(void): returns the minimum value for float */
+float FLOAT_MIN(void) 
+{
+	
+}
+
+/* FLOAT_MAX(void): returns the maximum value for float */
+float FLOAT_MAX(void)
+{
+	float max, step, t;
+
+	max = 1.0; t = 2.0;
+	while (t - t == 0) {
+		max = t;
+		t = max * 2;
+	}
+	
+	step = max / 2;
+	t = max + step;
+	while (t - t == 0 && t != max) {
+		max = t;
+		step = step / 2;
+		t = max + step;
+	}
+	return max;
+}
+
+/* EOF */
